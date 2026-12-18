@@ -490,7 +490,7 @@ export default function sessionNameExtension(pi: ExtensionAPI): void {
       const model = await resolveTitleModel(ctx, controller.signal);
       if (!model || controller.signal.aborted) return null;
 
-      const systemPrompt = `You generate concise session titles for a coding agent. Given the user's prompt, reply with ONLY a short title of at most ${config.llmMaxWords} words. No quotes, no trailing punctuation, no explanation.`;
+      const systemPrompt = `You generate concise session titles for a coding agent. The title must identify the specific work: when the prompt names a ticket, PR, feature, component, or area, put that in the title, and prefer concrete nouns over activity phrases such as "continue work", "remaining tasks", or "in progress". Given the user's prompt, reply with ONLY a short title of at most ${config.llmMaxWords} words. No quotes, no trailing punctuation, no explanation.`;
       const body = `${label}:\n${truncate(userText, 1000)}`;
       const userMessage: Message = {
         role: 'user',

@@ -1,6 +1,6 @@
 {
   "name": "@nicknisi/pi-session-name",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Auto-name pi sessions (heuristic or LLM) plus search/resume-by-name conveniences",
   "keywords": [
     "pi",
@@ -28,7 +28,11 @@
     }
   },
   "dependencies": {
-    "@nicknisi/pi-shared": "workspace:*"
+    "@nicknisi/pi-shared": "^0.16.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "vitest": "^4.1.4"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",

@@ -1,5 +1,11 @@
 # @nicknisi/pi-session-name
 
+## 0.5.3
+
+### Patch Changes
+
+- LLM-generated session titles now identify the specific work: the title prompt asks the model to name the ticket, PR, feature, component or area from the prompt and to prefer concrete nouns over activity phrases such as "continue work" or "in progress". Applies to both the initial auto-name and drift renames.
+
 ## 0.5.2
 
 ### Patch Changes

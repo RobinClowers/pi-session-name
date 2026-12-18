@@ -145,3 +145,18 @@ it.each([
   await settle();
   expect(h.setSessionName).toHaveBeenCalledWith(expected);
 });
+
+it('instructs the title model to identify the specific work in a single-line system prompt', async () => {
+  const h = await harness('usable');
+  h.fire('before_agent_start');
+  await settle();
+  const [, request] = h.complete.mock.calls[0] as unknown as [unknown, { systemPrompt: string }];
+  const { systemPrompt } = request;
+  expect(systemPrompt).not.toContain('\n');
+  expect(systemPrompt).toMatch(/identify the specific work/);
+  for (const noun of ['ticket', 'PR', 'feature', 'component', 'area']) expect(systemPrompt).toContain(noun);
+  expect(systemPrompt).toMatch(/prefer concrete nouns over activity phrases/);
+  expect(systemPrompt).toContain('at most 6 words'); // llmMaxWords
+  expect(systemPrompt).toMatch(/reply with ONLY a short title/);
+  expect(systemPrompt).toMatch(/No quotes, no trailing punctuation, no explanation\.$/);
+});
