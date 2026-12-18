@@ -154,8 +154,13 @@ it('instructs the title model to identify the specific work in a single-line sys
   const { systemPrompt } = request;
   expect(systemPrompt).not.toContain('\n');
   expect(systemPrompt).toMatch(/identify the specific work/);
-  for (const noun of ['ticket', 'PR', 'feature', 'component', 'area']) expect(systemPrompt).toContain(noun);
-  expect(systemPrompt).toMatch(/prefer concrete nouns over activity phrases/);
+  // Prefer the work's descriptive title over bare issue or PR numbers...
+  for (const noun of ['feature', 'component', 'area']) expect(systemPrompt).toContain(noun);
+  expect(systemPrompt).toMatch(/descriptive title .* over bare issue or PR numbers/);
+  expect(systemPrompt).toMatch(/prefer its descriptive title/);
+  // ...but a number is allowed when the prompt offers no descriptive words.
+  expect(systemPrompt).toMatch(/include a number only when the prompt gives no descriptive words/);
+  expect(systemPrompt).toMatch(/Prefer concrete nouns over activity phrases/);
   expect(systemPrompt).toContain('at most 6 words'); // llmMaxWords
   expect(systemPrompt).toMatch(/reply with ONLY a short title/);
   expect(systemPrompt).toMatch(/No quotes, no trailing punctuation, no explanation\.$/);

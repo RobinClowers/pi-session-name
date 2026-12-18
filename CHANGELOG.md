@@ -1,5 +1,11 @@
 # @nicknisi/pi-session-name
 
+## 0.5.4
+
+### Patch Changes
+
+- LLM-generated session titles now prefer the work's descriptive title — the feature, component, or area in question — over bare issue or PR numbers, which mean nothing at a glance. Numbers are not forbidden: the title prompt includes one only when the prompt gives no descriptive words to name the work. Applies to both the initial auto-name and drift renames.
+
 ## 0.5.3
 
 ### Patch Changes
